@@ -55,7 +55,12 @@ h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: .02em; }
 .label { font-size: .68rem; color: #7d879f; text-transform: uppercase; letter-spacing: .08em; }
 .value { font-weight: 800; font-size: 1.05rem; color: var(--accent); }
 #status { min-height: 1.4em; margin: 8px 0; color: #c0c7d8; }
+#status.bad { color: var(--danger); }
+#status.good { color: #7bffb0; }
+#status.error { color: #ff7b72; }
+.hearts { color: var(--danger); letter-spacing: .08em; }
 #viewport {
+  position: relative;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -70,12 +75,12 @@ h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: .02em; }
   width: 100%;
   max-width: 900px;
   height: auto;
-  min-height: 420px;
+  min-height: 320px;
   touch-action: none;
   cursor: grab;
 }
 #game-canvas:active { cursor: grabbing; }
-.controls, .level-controls {
+.controls, .level-controls, .powerups {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -90,10 +95,26 @@ h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: .02em; }
 @media (max-width: 520px) {
   .app { padding: 16px 10px 22px; }
   .stats { gap: 12px; }
-  #game-canvas { min-height: 340px; }
-  .controls, .level-controls { gap: 7px; }
+  .controls, .level-controls, .powerups { gap: 7px; }
   button { padding: 10px 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.powerups button b {
+  display: inline-block; min-width: 1.4em; margin-left: 4px; padding: 1px 6px;
+  border-radius: 999px; background: #0b0e19; color: var(--accent-bright); font-size: .8rem;
+}
+.powerups button:disabled { opacity: .4; cursor: not-allowed; }
+.powerups button.armed { border-color: #ffd23f; background: #3a2a07; box-shadow: 0 0 0 2px #ffd23f66; }
+.banner {
+  position: absolute; left: 50%; top: 16px; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 4px; padding: 12px 20px;
+  border: 1px solid var(--accent); border-radius: 12px; background: rgb(11 14 25 / 88%);
+  pointer-events: none; animation: pop .35s ease-out;
+}
+.banner[hidden] { display: none; }
+.banner strong { font-size: 1.2rem; color: var(--accent-bright); }
+.banner span { font-size: .85rem; color: var(--muted); }
+@keyframes pop { from { transform: translateX(-50%) scale(.85); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }

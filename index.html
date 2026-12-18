@@ -18,16 +18,24 @@
 <body>
 <main class="app">
   <h1>🏹 Arrow Pro 3D</h1>
-  <p class="subtitle">Rotate the tower. Pick arrows. Clear the path. Empty the tower.</p>
+  <p class="subtitle">Spin the knot. Tap an arrow with a clear path and it shoots off the board. Clear them all.</p>
   <div class="stats">
     <div class="stat"><div class="label">Level</div><div class="value" id="level-num">1</div></div>
     <div class="stat"><div class="label">Shape</div><div class="value" id="shape-name">—</div></div>
-    <div class="stat"><div class="label">Arrows</div><div class="value" id="cell-count">0</div></div>
+    <div class="stat"><div class="label">Arrows</div><div class="value" id="cell-count">0/0</div></div>
+    <div class="stat"><div class="label">Hearts</div><div class="value hearts" id="lives">❤❤❤</div></div>
   </div>
   <p id="status" role="status" aria-live="polite">Generating tower…</p>
   <section id="viewport" aria-label="3D tower puzzle viewport">
     <canvas id="game-canvas"></canvas>
+    <div id="banner" class="banner" hidden></div>
   </section>
+  <div class="powerups" aria-label="Power-ups">
+    <button id="pu-hint" title="Light up an arrow that can go">💡 Hint <b>0</b></button>
+    <button id="pu-blast" title="Destroy any arrow, even a blocked one">💥 Blast <b>0</b></button>
+    <button id="pu-undo" title="Bring back the last arrow you cleared">↶ Undo <b>0</b></button>
+    <button id="pu-shield" title="Your next blocked tap costs no heart">🛡 Shield <b>0</b></button>
+  </div>
   <div class="controls">
     <button id="spin-btn">⟳ Auto Spin</button>
     <button id="reset-view-btn">⌖ Reset View</button>
@@ -39,7 +47,7 @@
     <button id="load-level-btn">Load Level</button>
     <button id="next-btn">Next →</button>
   </div>
-  <p class="hint">Drag to rotate • pinch/scroll to zoom • tap an arrow to move it • blocked arrows flash red.</p>
+  <p class="hint">Drag to rotate • pinch/scroll to zoom • tap an arrow to launch it • a blocked tap costs a heart • levels never run out, and every one is guaranteed solvable.</p>
 </main>
 <script src="./tower-generator.js"></script>
 <script src="./arrow-puzzle.js"></script>
@@ -48,14 +56,14 @@
     const status = document.getElementById('status');
     if (status && (event.target instanceof HTMLScriptElement || event.message)) {
       status.textContent = 'Game startup error: ' + (event.message || 'A script failed to load. Try refreshing or opening in Chrome.');
-      status.style.color = '#ff7b72';
+      status.className = 'error';
     }
   }, true);
   window.addEventListener('unhandledrejection', function (event) {
     const status = document.getElementById('status');
     if (status) {
       status.textContent = 'Game startup error: ' + (event.reason && event.reason.message || String(event.reason));
-      status.style.color = '#ff7b72';
+      status.className = 'error';
     }
   });
 </script>
